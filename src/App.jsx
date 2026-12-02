@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Header from './components/Header'
 import FilterBar from './components/FilterBar'
 import BookGrid from './components/BookGrid'
+import LoanPanel from './components/LoanPanel'
 
 import { books as initialBooks, genres } from './data/books'
 
@@ -16,11 +17,23 @@ function App() {
       ? books
       : books.filter((book) => book.genre === selectedGenre)
 
+  const borrowedBooks = books.filter((book) => !book.available)
+
   function handleLoan(bookId) {
     setBooks((currentBooks) =>
       currentBooks.map((book) =>
         book.id === bookId
           ? { ...book, available: false }
+          : book
+      )
+    )
+  }
+
+  function handleReturn(bookId) {
+    setBooks((currentBooks) =>
+      currentBooks.map((book) =>
+        book.id === bookId
+          ? { ...book, available: true }
           : book
       )
     )
@@ -40,6 +53,11 @@ function App() {
         <BookGrid
           books={filteredBooks}
           onLoan={handleLoan}
+        />
+
+        <LoanPanel
+          loans={borrowedBooks}
+          onReturn={handleReturn}
         />
       </main>
     </div>
