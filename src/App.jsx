@@ -1,5 +1,6 @@
 
 import { useState } from 'react'
+import ReservationForm from './components/ReservationForm'
 
 import Header from './components/Header'
 import FilterBar from './components/FilterBar'
@@ -59,6 +60,7 @@ function App() {
           loans={borrowedBooks}
           onReturn={handleReturn}
         />
+        <ReservationForm />
       </main>
     </div>
   )
