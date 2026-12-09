@@ -7,6 +7,7 @@ import BookGrid from './components/BookGrid'
 import LoanPanel from './components/LoanPanel'
 import ReservationForm from './components/ReservationForm'
 import ActivityPanel from './components/ActivityPanel'
+import AvailabilityCheck from './components/AvailabilityCheck'
 
 import { books as initialBooks, genres } from './data/books'
 import { eventBus } from './lib/eventBus'
@@ -83,6 +84,8 @@ function App() {
         <ReservationForm />
 
         <ActivityPanel />
+
+        <AvailabilityCheck />
       </main>
     </div>
   )
