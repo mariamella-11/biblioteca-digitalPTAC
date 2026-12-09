@@ -1,13 +1,15 @@
 
 import { useState } from 'react'
-import ReservationForm from './components/ReservationForm'
 
 import Header from './components/Header'
 import FilterBar from './components/FilterBar'
 import BookGrid from './components/BookGrid'
 import LoanPanel from './components/LoanPanel'
+import ReservationForm from './components/ReservationForm'
+import ActivityPanel from './components/ActivityPanel'
 
 import { books as initialBooks, genres } from './data/books'
+import { eventBus } from './lib/eventBus'
 
 function App() {
   const [books, setBooks] = useState(initialBooks)
@@ -22,23 +24,37 @@ function App() {
   const borrowedBooks = books.filter((book) => !book.available)
 
   function handleLoan(bookId) {
+    const book = books.find((item) => item.id === bookId)
+
     setBooks((currentBooks) =>
-      currentBooks.map((book) =>
-        book.id === bookId
-          ? { ...book, available: false }
-          : book
+      currentBooks.map((item) =>
+        item.id === bookId
+          ? { ...item, available: false }
+          : item
       )
     )
+
+    eventBus.emit('activity', {
+      id: Date.now(),
+      message: `Livro "${book.title}" foi emprestado.`,
+    })
   }
 
   function handleReturn(bookId) {
+    const book = books.find((item) => item.id === bookId)
+
     setBooks((currentBooks) =>
-      currentBooks.map((book) =>
-        book.id === bookId
-          ? { ...book, available: true }
-          : book
+      currentBooks.map((item) =>
+        item.id === bookId
+          ? { ...item, available: true }
+          : item
       )
     )
+
+    eventBus.emit('activity', {
+      id: Date.now(),
+      message: `Livro "${book.title}" foi devolvido.`,
+    })
   }
 
   return (
@@ -65,6 +81,8 @@ function App() {
           onReturn={handleReturn}
         />
         <ReservationForm />
+
+        <ActivityPanel />
       </main>
     </div>
   )

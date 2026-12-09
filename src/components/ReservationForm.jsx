@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Input } from './ui/input'
 import { Button } from './ui/button'
+import { eventBus } from '../lib/eventBus'
 
 function ReservationForm() {
   const [email, setEmail] = useState('')
@@ -15,6 +16,12 @@ function ReservationForm() {
     }
 
     setMessage('Reserva realizada com sucesso!')
+
+    eventBus.emit('activity', {
+      id: Date.now(),
+      message: `Reserva solicitada pelo e-mail ${email}.`,
+    })
+
     setEmail('')
   }
 
