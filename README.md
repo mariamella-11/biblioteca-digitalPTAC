@@ -96,3 +96,4 @@ O método `subscribe()` registra os ouvintes dos eventos, enquanto `emit()` comu
 11. `feat: implementei o painel de atividades com observer`
 12. `feat: adicionar consulta de disponibilidade com promise`
 13. `feat: adicionar rodape da biblioteca`
+14. `feat: adicionei o README e fiz algumas alterações`
