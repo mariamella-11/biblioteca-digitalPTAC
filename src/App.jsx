@@ -12,6 +12,7 @@ import { books as initialBooks, genres } from './data/books'
 function App() {
   const [books, setBooks] = useState(initialBooks)
   const [selectedGenre, setSelectedGenre] = useState('Todos')
+  const [darkMode, setDarkMode] = useState(false)
 
   const filteredBooks =
     selectedGenre === 'Todos'
@@ -41,8 +42,11 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100">
-      <Header />
+    <div className={`min-h-screen ${darkMode ? 'dark bg-slate-950' : 'bg-slate-100'}`}>
+      <Header
+        darkMode={darkMode}
+        onToggleTheme={() => setDarkMode(!darkMode)}
+      />
 
       <main className="max-w-7xl mx-auto p-6 space-y-8">
         <FilterBar

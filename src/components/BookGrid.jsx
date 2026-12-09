@@ -13,11 +13,11 @@ function BookGrid({ books, onLoan }) {
   return (
     <section>
       <div className="flex items-center justify-between mb-5">
-        <h2 className="text-xl font-bold text-slate-800">
+        <h2 className="text-xl font-bold text-slate-800 dark:text-white">
           Catálogo de livros
         </h2>
 
-        <span className="text-sm text-slate-500">
+        <span className="text-sm text-slate-500 dark:text-slate-300">
           {books.length} livros encontrados
         </span>
       </div>

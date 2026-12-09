@@ -4,7 +4,7 @@ import { Button } from './ui/button'
 
 function BookCard({ book, onLoan }) {
   return (
-    <Card className="overflow-hidden hover:shadow-lg transition-shadow">
+    <Card className="overflow-hidden bg-white dark:bg-slate-900 dark:border-slate-700 hover:shadow-lg transition-shadow">
       <CardContent className="p-5">
         <div className="flex items-start justify-between gap-3">
           <span className="text-xs font-semibold bg-blue-100 text-blue-700 px-3 py-1 rounded-full">
@@ -20,15 +20,15 @@ function BookCard({ book, onLoan }) {
           </span>
         </div>
 
-        <h3 className="text-lg font-bold text-slate-800 mt-4">
+        <h3 className="text-lg font-bold text-slate-800 dark:text-white mt-4">
           {book.title}
         </h3>
 
-        <p className="text-sm text-slate-500 mt-1">
+        <p className="text-sm text-slate-500 dark:text-slate-300 mt-1">
           {book.author}
         </p>
 
-        <p className="text-sm text-slate-500 mt-3">
+        <p className="text-sm text-slate-500 dark:text-slate-300 mt-3">
           {book.pages} páginas
         </p>
 

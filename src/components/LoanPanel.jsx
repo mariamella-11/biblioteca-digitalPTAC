@@ -4,9 +4,9 @@ import { Button } from './ui/button'
 
 function LoanPanel({ loans, onReturn }) {
   return (
-    <section className="bg-white rounded-xl p-5 shadow-sm">
+    <section className="bg-white dark:bg-slate-900 rounded-xl p-5 shadow-sm">
       <div className="flex items-center justify-between mb-5">
-        <h2 className="text-xl font-bold text-slate-800">
+        <h2 className="text-xl font-bold text-slate-800 dark:text-white">
           Empréstimos
         </h2>
 
@@ -25,7 +25,7 @@ function LoanPanel({ loans, onReturn }) {
             <Card key={book.id}>
               <CardContent className="p-4 flex items-center justify-between gap-4">
                 <div>
-                  <h3 className="font-semibold text-slate-800">
+                  <h3 className="font-semibold text-slate-800 dark:text-white">
                     {book.title}
                   </h3>
 

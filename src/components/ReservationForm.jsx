@@ -19,8 +19,8 @@ function ReservationForm() {
   }
 
   return (
-    <section className="bg-white rounded-xl p-5 shadow-sm">
-      <h2 className="text-xl font-bold text-slate-800 mb-4">
+    <section className="bg-white dark:bg-slate-900 rounded-xl p-5 shadow-sm">
+      <h2 className="text-xl font-bold text-slate-800 dark:text-white mb-4">
         Reservar um livro
       </h2>
 
@@ -39,7 +39,7 @@ function ReservationForm() {
       </form>
 
       {message && (
-        <p className="text-sm mt-3 text-slate-600">
+        <p className="text-sm mt-3 text-slate-600 dark:text-slate-300">
           {message}
         </p>
       )}

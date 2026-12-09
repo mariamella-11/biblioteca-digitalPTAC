@@ -1,8 +1,8 @@
 
 function FilterBar({ genres, selectedGenre, onGenreChange }) {
   return (
-    <section className="bg-white p-5 rounded-xl shadow-sm">
-      <h2 className="text-lg font-semibold text-slate-800 mb-3">
+    <section className="bg-white dark:bg-slate-900 p-5 rounded-xl shadow-sm">
+      <h2 className="text-lg font-semibold text-slate-800 dark:text-white mb-3">
         Filtrar por gênero
       </h2>
 
