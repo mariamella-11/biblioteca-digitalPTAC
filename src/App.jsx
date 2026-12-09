@@ -8,6 +8,7 @@ import LoanPanel from './components/LoanPanel'
 import ReservationForm from './components/ReservationForm'
 import ActivityPanel from './components/ActivityPanel'
 import AvailabilityCheck from './components/AvailabilityCheck'
+import Footer from './components/Footer'
 
 import { books as initialBooks, genres } from './data/books'
 import { eventBus } from './lib/eventBus'
@@ -87,6 +88,7 @@ function App() {
 
         <AvailabilityCheck />
       </main>
+      <Footer />
     </div>
   )
 }
