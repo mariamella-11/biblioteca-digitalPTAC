@@ -1,8 +1,40 @@
 
+import { useState } from 'react'
 import { Card, CardContent } from './ui/card'
 import { Button } from './ui/button'
 
 function BookCard({ book, onLoan }) {
+  const [loading, setLoading] = useState(false)
+  const [result, setResult] = useState('')
+
+  function checkAvailability() {
+    setLoading(true)
+    setResult('')
+
+    console.log('1. Verificando disponibilidade...')
+
+    const promise = new Promise((resolve) => {
+      setTimeout(() => {
+        if (book.available) {
+          resolve('Disponível para empréstimo.')
+        } else {
+          resolve('Indisponível no momento.')
+        }
+      }, 2000)
+    })
+
+    promise.then((message) => {
+      console.log('2. Promise resolvida.')
+
+      setResult(message)
+      setLoading(false)
+    })
+
+    setTimeout(() => {
+      console.log('3. setTimeout executado.')
+    }, 0)
+  }
+
   return (
     <Card className="overflow-hidden bg-white dark:bg-slate-900 dark:border-slate-700 hover:shadow-lg transition-shadow">
       <CardContent className="p-5">
@@ -39,6 +71,21 @@ function BookCard({ book, onLoan }) {
         >
           {book.available ? 'Pegar emprestado' : 'Indisponível'}
         </Button>
+
+        <Button
+          variant="outline"
+          className="w-full mt-3"
+          onClick={checkAvailability}
+          disabled={loading}
+        >
+          {loading ? 'Consultando...' : 'Consultar disponibilidade'}
+        </Button>
+
+        {result && (
+          <p className="text-sm mt-3 text-slate-600 dark:text-slate-300">
+            {result}
+          </p>
+        )}
       </CardContent>
     </Card>
   )
