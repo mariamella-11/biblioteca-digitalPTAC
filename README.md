@@ -71,11 +71,11 @@ O método `subscribe()` registra os ouvintes dos eventos, enquanto `emit()` comu
 
 ### Desktop
 
-![Biblioteca Desktop](public/imagem/print-desktop.png)
+![Biblioteca Desktop](public/imagem/desktop.png)
 
 ### Celular
 
-![Biblioteca Desktop](public/imagem/print-celular.png)
+![Biblioteca Desktop](public/imagem/celular.png)
 
 ### Tema escuro
 
